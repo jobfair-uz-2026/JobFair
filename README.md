@@ -1,5 +1,7 @@
 # JOB FAIR — Nomzodlarni boshqarish tizimi
 
+> **v2 ga yangilash:** `YANGILASH_v2.md` faylini o'qing.
+
 React + TypeScript + Tailwind + Supabase. Interfeys 3 tilda: o'zbekcha (standart), ruscha, inglizcha.
 
 ## Ishga tushirish (bir marta)
@@ -45,8 +47,11 @@ update profiles set role = 'super_admin' where email = 'sizning@email.uz';
 
 | Manzil | Kim uchun | Nima qiladi |
 |---|---|---|
-| `/register?c=KOD` | Talabalar (akkauntsiz) | QR orqali ro'yxatdan o'tish, CV yuklash |
-| `/login` | Xodimlar | Kirish / ro'yxatdan o'tish |
+| `/` | Hamma | Bosh sahifa: Talaba (ariza) / HR (kirish) yorliqlari |
+| `/register?c=KOD` | Talabalar (akkauntsiz) | QR orqali to'g'ridan-to'g'ri ariza formasi |
+| `/admin/criteria` | Super admin, HR | Baholash yo'nalishlari |
+| `/admin/texts` | Super admin | Saytdagi yozuvlarni tahrirlash |
+| `/admin/design` | Super admin | Fon, logotip, ranglar, e'lon |
 | `/admin` | Barcha xodimlar | Statistika va grafiklar |
 | `/admin/candidates` | Barcha xodimlar | Qidiruv, filtr, Excelga eksport |
 | `/admin/candidates/:id` | Barcha xodimlar | Profil, CV, 8 mezonli baholash, mos vakansiyalar, izohlar |

@@ -2,6 +2,7 @@ export type Lang = 'uz' | 'ru' | 'en';
 export type ML = Record<Lang, string>;
 
 export type Role = 'super_admin' | 'hr_manager' | 'dept_rep' | 'registration_officer';
+export const ROLES: Role[] = ['super_admin', 'hr_manager', 'dept_rep', 'registration_officer'];
 
 export const STATUSES = [
   'new', 'interviewed', 'offer', 'internship', 'talent_pool', 'second_interview', 'rejected',
@@ -9,12 +10,6 @@ export const STATUSES = [
 export type Status = (typeof STATUSES)[number];
 
 export const DECISIONS: Status[] = ['offer', 'internship', 'talent_pool', 'second_interview', 'rejected'];
-
-export const CRITERIA = [
-  'expertise', 'technical', 'communication', 'problem_solving',
-  'teamwork', 'learning', 'motivation', 'culture_fit',
-] as const;
-export type Criterion = (typeof CRITERIA)[number];
 
 export interface Profile {
   id: string;
@@ -24,6 +19,7 @@ export interface Profile {
   department_id: string | null;
   language: Lang;
   is_active: boolean;
+  created_at?: string;
 }
 
 export interface Department { id: string; name: ML }
@@ -45,6 +41,13 @@ export interface Campaign {
   event_date: string | null;
   is_active: boolean;
   created_at: string;
+}
+
+export interface Criterion {
+  id: string;
+  name: ML;
+  sort_order: number;
+  is_active: boolean;
 }
 
 export interface Candidate {
@@ -83,27 +86,22 @@ export interface Candidate {
   assigned_department_id: string | null;
   recommended_vacancy_id: string | null;
   created_at: string;
-  evaluations?: { average_score: number }[];
+  evaluations?: { average_score: number | null }[];
 }
+
+export interface Score { criterion_id: string; score: number }
 
 export interface Evaluation {
   id: string;
   candidate_id: string;
-  evaluator_id: string;
+  evaluator_id: string | null;
   vacancy_id: string | null;
-  score_expertise: number;
-  score_technical: number;
-  score_communication: number;
-  score_problem_solving: number;
-  score_teamwork: number;
-  score_learning: number;
-  score_motivation: number;
-  score_culture_fit: number;
-  average_score: number;
+  average_score: number | null;
   decision: Status;
   comment: string | null;
   interviewed_at: string;
   profiles?: { full_name: string } | null;
+  evaluation_scores?: Score[];
 }
 
 export interface Note {
@@ -118,7 +116,10 @@ export const ml = (v: Partial<ML> | null | undefined, lang: string) =>
   (v && (v[lang as Lang] || v.uz || v.en || v.ru)) || '';
 
 export const avg = (c: Candidate): number | null => {
-  const e = c.evaluations ?? [];
+  const e = (c.evaluations ?? []).filter((x) => x.average_score !== null);
   if (!e.length) return null;
   return e.reduce((s, x) => s + Number(x.average_score), 0) / e.length;
 };
+
+export const allFiles = (c: Pick<Candidate, 'cv_path' | 'certificate_paths'>) =>
+  [c.cv_path, ...(c.certificate_paths ?? [])].filter(Boolean) as string[];

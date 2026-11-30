@@ -24,7 +24,12 @@
     "active": "Active",
     "inactive": "Inactive",
     "date": "Date",
-    "commaHint": "Separate with commas"
+    "commaHint": "Separate with commas",
+    "edit": "Edit",
+    "delete": "Delete",
+    "reset": "Reset",
+    "apply": "Apply",
+    "confirmDelete": "Are you sure you want to delete this? This cannot be undone."
   },
   "lang": {
     "uz": "O'zbekcha",
@@ -37,7 +42,10 @@
     "vacancies": "Vacancies",
     "campaigns": "QR campaigns",
     "users": "Users",
-    "register": "Register a student"
+    "register": "Register a student",
+    "criteria": "Evaluation criteria",
+    "texts": "Edit texts",
+    "design": "Design"
   },
   "roles": {
     "super_admin": "Super Admin",
@@ -145,19 +153,15 @@
       "INVALID_CAMPAIGN": "This QR code is expired or invalid. Please contact the organizers",
       "CONSENT_REQUIRED": "Your consent is required to continue",
       "upload": "File upload failed. Please try again",
-      "generic": "Something went wrong. Please try again"
+      "generic": "Something went wrong. Please try again",
+      "CAMPAIGN_CLOSED": "Registration through this QR code has closed. Please contact the organizers"
     }
   },
   "login": {
     "title": "Staff sign-in",
     "email": "Email",
     "password": "Password",
-    "fullName": "Full name",
     "signIn": "Sign in",
-    "signUp": "Sign up",
-    "noAccount": "No account? Sign up",
-    "haveAccount": "Already have an account? Sign in",
-    "checkEmail": "A confirmation email has been sent. Confirm it, then sign in.",
     "invalid": "Incorrect email or password",
     "passwordShort": "Password must be at least 8 characters",
     "pendingTitle": "Waiting for account approval",
@@ -177,7 +181,23 @@
     "byStatus": "By status",
     "byUniversity": "By university (top 8)",
     "recent": "Latest registrations",
-    "count": "Count"
+    "count": "Count",
+    "byCampaign": "By QR campaign (job fair)",
+    "byDay": "Applications by day",
+    "byMonth": "Applications by month",
+    "byDepartment": "Recommended by department",
+    "byEnglish": "English proficiency",
+    "byYear": "By year of study",
+    "byCriteria": "Average score by criterion",
+    "from": "From",
+    "to": "To",
+    "campaign": "QR campaign",
+    "filter": "Filter",
+    "indicator": "Indicator",
+    "noCampaign": "No QR",
+    "reportTitle": "Job fair report",
+    "reportFile": "report",
+    "summary": "Summary"
   },
   "candidates": {
     "title": "Candidates",
@@ -198,7 +218,12 @@
     "fileName": "candidates",
     "skills": "Skills",
     "english": "English",
-    "position": "Preferred position"
+    "position": "Preferred position",
+    "moreFilters": "More filters",
+    "minScore": "Minimum score",
+    "selected": "Selected: {{n}}",
+    "exportSelected": "export covers the selected only",
+    "confirmDelete": "Delete the {{n}} selected candidates completely? Their files will be removed too. This cannot be undone."
   },
   "candidate": {
     "back": "Candidate list",
@@ -217,16 +242,6 @@
     "internship": "Internship",
     "fulltime": "Full-time",
     "evaluation": "Candidate evaluation card",
-    "criteria": {
-      "expertise": "Subject knowledge",
-      "technical": "Technical and practical skills",
-      "communication": "Communication and reasoning",
-      "problem_solving": "Problem solving",
-      "teamwork": "Teamwork",
-      "learning": "Willingness to learn",
-      "motivation": "Motivation and interest",
-      "culture_fit": "Company culture fit"
-    },
     "average": "Overall average score",
     "vacancy": "Which position fits?",
     "decision": "Candidate status",
@@ -242,7 +257,14 @@
     "addNote": "Add note",
     "matches": "Matching vacancies",
     "noMatches": "No matching vacancies found",
-    "readOnly": "Your role does not allow scoring"
+    "readOnly": "Your role does not allow scoring",
+    "cardPdf": "Candidate card (PDF)",
+    "evalPdf": "Evaluation (PDF)",
+    "evalExcel": "Evaluation (Excel)",
+    "evalFile": "evaluation",
+    "deleteCv": "Delete CV",
+    "confirmDeleteCv": "Delete the CV file? The candidate's data will be kept.",
+    "confirmDeleteCandidate": "Delete {{name}} completely? All data, evaluations, notes and files will be removed. This cannot be undone."
   },
   "vacancies": {
     "title": "Vacancies",
@@ -255,7 +277,8 @@
     "inUz": "in Uzbek",
     "inRu": "in Russian",
     "inEn": "in English",
-    "allLangs": "Enter the title in all three languages"
+    "allLangs": "Enter the title in all three languages",
+    "confirmDelete": "Delete the \"{{name}}\" vacancy? Candidates and evaluations are kept."
   },
   "campaigns": {
     "title": "QR campaigns",
@@ -269,7 +292,11 @@
     "copy": "Copy link",
     "copied": "Copied",
     "codeHint": "Latin letters, digits and hyphens only. e.g. TATU-2026",
-    "registrations": "Registrations"
+    "registrations": "Registrations",
+    "closed": "Closed",
+    "codeLocked": "The code cannot change: it is inside the printed QR",
+    "codeTaken": "This code is taken, choose another",
+    "confirmDelete": "Delete the \"{{name}}\" campaign? The {{n}} candidates who came through it will be kept."
   },
   "users": {
     "title": "Users",
@@ -277,8 +304,137 @@
     "email": "Email",
     "role": "Role",
     "department": "Department",
-    "hint": "A new staff member first signs up on the sign-in page, then you assign a role.",
-    "deptRequired": "Select a department for a Department Representative"
+    "deptRequired": "Select a department for a Department Representative",
+    "add": "Add user",
+    "hint2": "Add staff here and give them a login (email) and password. Hand the password over in person and ask them to change it at first sign-in.",
+    "emailLogin": "Email (login)",
+    "passwordHint": "At least 8 characters. The user can change it later.",
+    "setPassword": "Set password",
+    "status": "Status",
+    "active": "Active",
+    "blocked": "Blocked",
+    "you": "you",
+    "confirmDelete": "Delete user {{name}}? They will no longer be able to sign in. Their evaluations and notes are kept.",
+    "blockedTitle": "Your account is blocked",
+    "blockedText": "Please contact the administrator.",
+    "errors": {
+      "SERVER_NOT_CONFIGURED": "Server not configured: SUPABASE_SERVICE_ROLE_KEY is missing in Vercel",
+      "EMAIL_EXISTS": "A user with this email already exists",
+      "PASSWORD_SHORT": "Password must be at least 8 characters",
+      "REQUIRED": "Fill in all required fields",
+      "DEPT_REQUIRED": "Select a department for a Department Representative",
+      "SELF_LOCKOUT": "You cannot block, delete or demote yourself",
+      "FORBIDDEN": "Only the Super Admin can do this",
+      "UNAUTHORIZED": "Please sign in again",
+      "NETWORK": "No internet connection",
+      "generic": "Something went wrong"
+    }
   },
-  "notFound": "Page not found"
+  "notFound": "Page not found",
+  "account": {
+    "changePassword": "Change password",
+    "newPassword": "New password",
+    "repeatPassword": "Repeat new password",
+    "mismatch": "Passwords do not match",
+    "changed": "Password changed"
+  },
+  "entry": {
+    "student": "Student",
+    "hr": "HR",
+    "goToPanel": "Go to dashboard",
+    "noAccountHint": "Accounts are created by the Super Admin. Get your login and password from them."
+  },
+  "criteria": {
+    "title": "Evaluation criteria",
+    "add": "Add criterion",
+    "name": "Criterion name",
+    "hint": "This list appears on the candidate evaluation card. Past scores for a removed criterion are kept.",
+    "none": "No evaluation criteria yet. Add one first.",
+    "removed": "Removed criteria ({{n}})",
+    "restore": "Restore",
+    "confirmDelete": "Remove the \"{{name}}\" criterion? Past scores are kept; new evaluations will not include it."
+  },
+  "departments": {
+    "title": "Departments",
+    "add": "Add department",
+    "name": "Department name",
+    "confirmDelete": "Delete the \"{{name}}\" department? Candidates and staff assigned to it will be left unassigned."
+  },
+  "design": {
+    "title": "Design",
+    "hint": "Changes show here and across the site right away, but others see them only after you click Save.",
+    "general": "General",
+    "primary": "Primary colour (buttons)",
+    "fontScale": "Text size",
+    "logo": "Logo",
+    "logoSize": "Logo height",
+    "upload": "Upload image",
+    "background": "Background",
+    "bgColor": "Background colour",
+    "removeImage": "Remove image",
+    "fit": "Fit",
+    "position": "Position",
+    "zoom": "Scale",
+    "overlay": "Darken",
+    "titleStyle": "Title style",
+    "titleHint": "The main title of the application form. Change the words themselves under Edit texts.",
+    "announcement": "Announcement",
+    "announcementHint": "Shown above the home page and application form. Hidden when empty.",
+    "color": "Colour",
+    "bold": "Bold",
+    "italic": "Italic",
+    "preview": "Preview",
+    "previewHint": "A small view of the home page students see.",
+    "reset": "Default design",
+    "confirmReset": "Reset all design settings to default? Nothing changes until you click Save.",
+    "saved": "Design saved",
+    "size": {
+      "sm": "Small",
+      "md": "Medium",
+      "lg": "Large",
+      "xl": "Extra large"
+    },
+    "align": {
+      "left": "Left",
+      "center": "Centre",
+      "right": "Right"
+    },
+    "area": {
+      "public": "Student pages",
+      "admin": "Admin panel"
+    },
+    "fitOpt": {
+      "cover": "Fill the screen",
+      "contain": "Show whole image",
+      "zoom": "Custom scale (%)"
+    },
+    "pos": {
+      "center": "Centre",
+      "top": "Top",
+      "bottom": "Bottom",
+      "left": "Left",
+      "right": "Right"
+    }
+  },
+  "storage": {
+    "title": "File storage (CVs and images)",
+    "warning": "Storage is almost full. Clean up old files or move to the Supabase Pro plan.",
+    "cleanup": "Clean up files",
+    "cleanupHint": "CV and certificate files of the matching candidates are deleted. The candidates, their scores and notes stay.",
+    "olderThan": "Registered more than",
+    "months": "{{n}} months ago",
+    "check": "Check",
+    "delete": "Delete files",
+    "preview": "{{c}} candidates, {{f}} files, {{mb}} MB will be deleted.",
+    "confirm": "{{n}} files will be permanently deleted. Continue?",
+    "done": "{{n}} files deleted"
+  },
+  "texts": {
+    "title": "Edit texts",
+    "hint": "You can change any text on the site in all three languages. Changed ones have a yellow border; Reset restores the default. Keep words inside double curly braces (such as name, n): a name or number is filled in there.",
+    "search": "Search by text or key",
+    "onlyChanged": "Changed only",
+    "reset": "Reset",
+    "more": "Show more"
+  }
 }

@@ -4,7 +4,8 @@ import { useTranslation } from 'react-i18next';
 import { CheckCircle2 } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 import { isEmail, normalizePhone, splitList } from '../lib/phone';
-import LanguageSwitcher from '../components/LanguageSwitcher';
+import PublicShell, { Announcement } from '../components/PublicShell';
+import { textStyle, useSettings } from '../lib/settings';
 import Field from '../components/Field';
 
 const CV_EXT = ['pdf', 'doc', 'docx'];
@@ -42,8 +43,9 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
   );
 }
 
-export default function Register() {
+export default function Register({ embedded = false }: { embedded?: boolean }) {
   const { t } = useTranslation();
+  const { design } = useSettings();
   const [params] = useSearchParams();
   const campaign = params.get('c') ?? '';
   const [f, setF] = useState<Form>(EMPTY);
@@ -83,7 +85,8 @@ export default function Register() {
   function validate() {
     const e: Record<string, string> = {};
     const req = t('register.errors.required');
-    (['full_name', 'phone', 'email', 'university', 'major', 'study_year'] as const).forEach((k) => {
+    (['full_name', 'phone', 'email', 'birth_date', 'gender', 'university', 'faculty', 'department_name',
+      'major', 'study_year', 'education_format', 'graduation_year'] as const).forEach((k) => {
       if (!String(f[k]).trim()) e[k] = req;
     });
     if (f.full_name.trim() && f.full_name.trim().length < 3) e.full_name = req;
@@ -125,7 +128,7 @@ export default function Register() {
         },
       });
       if (error) {
-        const code = ['DUPLICATE_PHONE', 'DUPLICATE_EMAIL', 'INVALID_CAMPAIGN', 'CONSENT_REQUIRED']
+        const code = ['DUPLICATE_PHONE', 'DUPLICATE_EMAIL', 'INVALID_CAMPAIGN', 'CAMPAIGN_CLOSED', 'CONSENT_REQUIRED']
           .find((c) => error.message.includes(c));
         setFormError(t(`register.errors.${code ?? 'generic'}`));
         return;
@@ -146,14 +149,8 @@ export default function Register() {
 
   const year = new Date().getFullYear();
 
-  return (
-    <div className="min-h-screen bg-gradient-to-b from-blue-50 to-slate-50">
-      <header className="flex items-center justify-between px-4 py-3">
-        <span className="text-lg font-bold text-blue-800">{t('app.name')}</span>
-        <LanguageSwitcher />
-      </header>
-
-      <div className="mx-auto max-w-3xl px-4 pb-16">
+  const content = (
+      <>
         {done ? (
           <div className="card mt-6 text-center">
             <CheckCircle2 className="mx-auto mb-3 text-green-600" size={56} />
@@ -169,28 +166,28 @@ export default function Register() {
           </div>
         ) : (
           <form onSubmit={submit} noValidate className="space-y-5">
-            <div className="py-4 text-center">
-              <h1 className="text-2xl font-bold text-slate-900 sm:text-3xl">{t('register.title')}</h1>
-              <p className="mt-2 text-slate-600">{t('register.subtitle')}</p>
+            <div className="py-4">
+              <h1 style={textStyle(design.title, true)}>{t('register.title')}</h1>
+              <p className="mt-2 text-slate-600" style={{ textAlign: design.title.align ?? 'center' }}>{t('register.subtitle')}</p>
             </div>
 
             <Section title={t('register.sections.personal')}>
               {text('full_name', { required: true, ph: true, span: true })}
               {text('phone', { required: true, type: 'tel', ph: true })}
               {text('email', { required: true, type: 'email', ph: true })}
-              {text('birth_date', { type: 'date' })}
-              {select('gender', [['male', t('register.gender.male')], ['female', t('register.gender.female')]])}
+              {text('birth_date', { type: 'date', required: true })}
+              {select('gender', [['male', t('register.gender.male')], ['female', t('register.gender.female')]], true)}
             </Section>
 
             <Section title={t('register.sections.education')}>
               {text('university', { required: true, span: true })}
-              {text('faculty')}
-              {text('department_name')}
+              {text('faculty', { required: true })}
+              {text('department_name', { required: true })}
               {text('major', { required: true })}
               {select('study_year', [1, 2, 3, 4, 5, 6].map((n) => [String(n), t('register.year', { n })]), true)}
               {select('education_format', (['full_time', 'part_time', 'evening', 'distance'] as const)
-                .map((v) => [v, t(`register.eduFormat.${v}`)]))}
-              {select('graduation_year', Array.from({ length: 8 }, (_, i) => String(year - 1 + i)).map((y) => [y, y]))}
+                .map((v) => [v, t(`register.eduFormat.${v}`)]), true)}
+              {select('graduation_year', Array.from({ length: 8 }, (_, i) => String(year - 1 + i)).map((y) => [y, y]), true)}
             </Section>
 
             <Section title={t('register.sections.professional')}>
@@ -247,7 +244,14 @@ export default function Register() {
             </button>
           </form>
         )}
-      </div>
-    </div>
+      </>
+  );
+
+  if (embedded) return content;
+  return (
+    <PublicShell>
+      <Announcement />
+      {content}
+    </PublicShell>
   );
 }

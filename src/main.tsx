@@ -5,13 +5,16 @@ import './i18n';
 import './index.css';
 import App from './App';
 import { AuthProvider } from './lib/auth';
+import { SettingsProvider } from './lib/settings';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <BrowserRouter>
-      <AuthProvider>
-        <App />
-      </AuthProvider>
+      <SettingsProvider>
+        <AuthProvider>
+          <App />
+        </AuthProvider>
+      </SettingsProvider>
     </BrowserRouter>
   </StrictMode>,
 );

@@ -24,7 +24,12 @@
     "active": "Faol",
     "inactive": "Nofaol",
     "date": "Sana",
-    "commaHint": "Vergul bilan ajrating"
+    "commaHint": "Vergul bilan ajrating",
+    "edit": "Tahrirlash",
+    "delete": "O'chirish",
+    "reset": "Tozalash",
+    "apply": "Qo'llash",
+    "confirmDelete": "Rostdan ham o'chirasizmi? Bu amalni qaytarib bo'lmaydi."
   },
   "lang": {
     "uz": "O'zbekcha",
@@ -37,7 +42,10 @@
     "vacancies": "Vakansiyalar",
     "campaigns": "QR kampaniyalar",
     "users": "Foydalanuvchilar",
-    "register": "Talabani ro'yxatga olish"
+    "register": "Talabani ro'yxatga olish",
+    "criteria": "Baholash yo'nalishlari",
+    "texts": "Matnlarni tahrirlash",
+    "design": "Dizayn"
   },
   "roles": {
     "super_admin": "Super admin",
@@ -145,19 +153,15 @@
       "INVALID_CAMPAIGN": "QR kod eskirgan yoki noto'g'ri. Tashkilotchilarga murojaat qiling",
       "CONSENT_REQUIRED": "Davom etish uchun roziligingiz kerak",
       "upload": "Faylni yuklab bo'lmadi. Qayta urinib ko'ring",
-      "generic": "Xatolik yuz berdi. Qayta urinib ko'ring"
+      "generic": "Xatolik yuz berdi. Qayta urinib ko'ring",
+      "CAMPAIGN_CLOSED": "Bu QR kod orqali ro'yxatdan o'tish yakunlangan. Tashkilotchilarga murojaat qiling"
     }
   },
   "login": {
     "title": "Xodimlar uchun kirish",
     "email": "Elektron pochta",
     "password": "Parol",
-    "fullName": "To'liq ism",
     "signIn": "Kirish",
-    "signUp": "Ro'yxatdan o'tish",
-    "noAccount": "Akkauntingiz yo'qmi? Ro'yxatdan o'ting",
-    "haveAccount": "Akkauntingiz bormi? Kiring",
-    "checkEmail": "Elektron pochtangizga tasdiqlash xati yuborildi. Tasdiqlab, keyin kiring.",
     "invalid": "Elektron pochta yoki parol noto'g'ri",
     "passwordShort": "Parol kamida 8 ta belgidan iborat bo'lsin",
     "pendingTitle": "Hisobingiz tasdiqlanishini kuting",
@@ -177,7 +181,23 @@
     "byStatus": "Holatlar bo'yicha",
     "byUniversity": "Universitetlar bo'yicha (top 8)",
     "recent": "Oxirgi ro'yxatdan o'tganlar",
-    "count": "Soni"
+    "count": "Soni",
+    "byCampaign": "QR kampaniyalar (job fair) bo'yicha",
+    "byDay": "Kunlar bo'yicha arizalar",
+    "byMonth": "Oylar bo'yicha arizalar",
+    "byDepartment": "Bo'limlar bo'yicha tavsiya etilganlar",
+    "byEnglish": "Ingliz tili darajasi",
+    "byYear": "Kurslar bo'yicha",
+    "byCriteria": "Yo'nalishlar bo'yicha o'rtacha baho",
+    "from": "Sanadan",
+    "to": "Sanagacha",
+    "campaign": "QR kampaniya",
+    "filter": "Filtr",
+    "indicator": "Ko'rsatkich",
+    "noCampaign": "QR'siz",
+    "reportTitle": "Job fair hisoboti",
+    "reportFile": "hisobot",
+    "summary": "Jamlanma"
   },
   "candidates": {
     "title": "Nomzodlar",
@@ -198,7 +218,12 @@
     "fileName": "nomzodlar",
     "skills": "Ko'nikmalar",
     "english": "Ingliz tili",
-    "position": "Istalgan lavozim"
+    "position": "Istalgan lavozim",
+    "moreFilters": "Qo'shimcha filtrlar",
+    "minScore": "Eng kam baho",
+    "selected": "Tanlandi: {{n}}",
+    "exportSelected": "eksport faqat tanlanganlar uchun",
+    "confirmDelete": "Tanlangan {{n}} nomzodni butunlay o'chirasizmi? Ularning fayllari ham o'chadi. Bu amalni qaytarib bo'lmaydi."
   },
   "candidate": {
     "back": "Nomzodlar ro'yxati",
@@ -217,16 +242,6 @@
     "internship": "Amaliyot",
     "fulltime": "To'liq stavka",
     "evaluation": "Nomzodni baholash kartasi",
-    "criteria": {
-      "expertise": "Mutaxassislik bo'yicha bilim",
-      "technical": "Texnik va amaliy ko'nikmalar",
-      "communication": "Muloqot va fikrlash qobiliyati",
-      "problem_solving": "Muammolarni hal qilish",
-      "teamwork": "Jamoada ishlash",
-      "learning": "O'rganishga intilish",
-      "motivation": "Motivatsiya va qiziqish",
-      "culture_fit": "Kompaniya madaniyatiga moslik"
-    },
     "average": "Umumiy o'rtacha baho",
     "vacancy": "Qaysi lavozimga mos?",
     "decision": "Nomzod holati",
@@ -242,7 +257,14 @@
     "addNote": "Izoh qo'shish",
     "matches": "Mos vakansiyalar",
     "noMatches": "Mos vakansiya topilmadi",
-    "readOnly": "Sizning rolingiz baho qo'yishga ruxsat bermaydi"
+    "readOnly": "Sizning rolingiz baho qo'yishga ruxsat bermaydi",
+    "cardPdf": "Nomzod kartasi (PDF)",
+    "evalPdf": "Baholash (PDF)",
+    "evalExcel": "Baholash (Excel)",
+    "evalFile": "baholash",
+    "deleteCv": "Rezyumeni o'chirish",
+    "confirmDeleteCv": "Rezyume faylini o'chirasizmi? Nomzod ma'lumotlari saqlanib qoladi.",
+    "confirmDeleteCandidate": "{{name}} nomzodini butunlay o'chirasizmi? Barcha ma'lumotlari, baholari, izohlari va fayllari o'chadi. Bu amalni qaytarib bo'lmaydi."
   },
   "vacancies": {
     "title": "Vakansiyalar",
@@ -255,7 +277,8 @@
     "inUz": "o'zbekcha",
     "inRu": "ruscha",
     "inEn": "inglizcha",
-    "allLangs": "Nomni uchala tilda kiriting"
+    "allLangs": "Nomni uchala tilda kiriting",
+    "confirmDelete": "\"{{name}}\" vakansiyasini o'chirasizmi? Nomzodlar va baholar saqlanib qoladi."
   },
   "campaigns": {
     "title": "QR kampaniyalar",
@@ -269,7 +292,11 @@
     "copy": "Havolani nusxalash",
     "copied": "Nusxalandi",
     "codeHint": "Faqat lotin harflari, raqam va chiziqcha. Masalan: TATU-2026",
-    "registrations": "Ro'yxatdan o'tganlar"
+    "registrations": "Ro'yxatdan o'tganlar",
+    "closed": "Yakunlangan",
+    "codeLocked": "Kod o'zgartirilmaydi: u chop etilgan QR ichida yozilgan",
+    "codeTaken": "Bu kod band, boshqasini tanlang",
+    "confirmDelete": "\"{{name}}\" kampaniyasini o'chirasizmi? U orqali kelgan {{n}} nomzod saqlanib qoladi."
   },
   "users": {
     "title": "Foydalanuvchilar",
@@ -277,8 +304,137 @@
     "email": "Email",
     "role": "Rol",
     "department": "Bo'lim",
-    "hint": "Yangi xodim avval kirish sahifasida ro'yxatdan o'tadi, keyin siz unga rol berasiz.",
-    "deptRequired": "Bo'lim vakili uchun bo'limni tanlang"
+    "deptRequired": "Bo'lim vakili uchun bo'limni tanlang",
+    "add": "Foydalanuvchi qo'shish",
+    "hint2": "Xodimlarni shu yerda qo'shasiz va ularga login (email) hamda parol berasiz. Parolni xodimga shaxsan bering va birinchi kirishda o'zgartirishni so'rang.",
+    "emailLogin": "Email (login)",
+    "passwordHint": "Kamida 8 belgi. Xodim keyin o'zi o'zgartira oladi.",
+    "setPassword": "Parol berish",
+    "status": "Holati",
+    "active": "Faol",
+    "blocked": "Bloklangan",
+    "you": "siz",
+    "confirmDelete": "{{name}} foydalanuvchisini o'chirasizmi? U tizimga kira olmaydi. Uning baholari va izohlari saqlanib qoladi.",
+    "blockedTitle": "Hisobingiz bloklangan",
+    "blockedText": "Administratorga murojaat qiling.",
+    "errors": {
+      "SERVER_NOT_CONFIGURED": "Server sozlanmagan: Vercel'ga SUPABASE_SERVICE_ROLE_KEY qo'shilmagan",
+      "EMAIL_EXISTS": "Bu email bilan foydalanuvchi allaqachon bor",
+      "PASSWORD_SHORT": "Parol kamida 8 belgidan iborat bo'lsin",
+      "REQUIRED": "Barcha majburiy maydonlarni to'ldiring",
+      "DEPT_REQUIRED": "Bo'lim vakili uchun bo'limni tanlang",
+      "SELF_LOCKOUT": "O'zingizni bloklay, o'chira yoki rolingizni pasaytira olmaysiz",
+      "FORBIDDEN": "Bu amal faqat Super admin uchun",
+      "UNAUTHORIZED": "Qayta kiring",
+      "NETWORK": "Internet aloqasi yo'q",
+      "generic": "Xatolik yuz berdi"
+    }
   },
-  "notFound": "Sahifa topilmadi"
+  "notFound": "Sahifa topilmadi",
+  "account": {
+    "changePassword": "Parolni o'zgartirish",
+    "newPassword": "Yangi parol",
+    "repeatPassword": "Yangi parolni takrorlang",
+    "mismatch": "Parollar bir xil emas",
+    "changed": "Parol o'zgartirildi"
+  },
+  "entry": {
+    "student": "Talaba",
+    "hr": "HR",
+    "goToPanel": "Boshqaruv paneliga o'tish",
+    "noAccountHint": "Akkauntni Super admin yaratadi. Login va parolni undan oling."
+  },
+  "criteria": {
+    "title": "Baholash yo'nalishlari",
+    "add": "Yo'nalish qo'shish",
+    "name": "Yo'nalish nomi",
+    "hint": "Bu ro'yxat nomzodni baholash kartasida chiqadi. O'chirilgan yo'nalish bo'yicha eski baholar saqlanadi.",
+    "none": "Baholash yo'nalishlari yo'q. Avval yo'nalish qo'shing.",
+    "removed": "O'chirilgan yo'nalishlar ({{n}})",
+    "restore": "Qaytarish",
+    "confirmDelete": "\"{{name}}\" yo'nalishini o'chirasizmi? Eski baholar saqlanadi, yangi baholashda u chiqmaydi."
+  },
+  "departments": {
+    "title": "Bo'limlar",
+    "add": "Bo'lim qo'shish",
+    "name": "Bo'lim nomi",
+    "confirmDelete": "\"{{name}}\" bo'limini o'chirasizmi? Unga biriktirilgan nomzodlar va xodimlar bo'limsiz qoladi."
+  },
+  "design": {
+    "title": "Dizayn",
+    "hint": "O'zgarishlar darhol shu yerda va butun saytda ko'rinadi, lekin \"Saqlash\" bosilmaguncha boshqalar ko'rmaydi.",
+    "general": "Umumiy",
+    "primary": "Asosiy rang (tugmalar)",
+    "fontScale": "Matn o'lchami",
+    "logo": "Logotip",
+    "logoSize": "Logotip balandligi",
+    "upload": "Rasm yuklash",
+    "background": "Fon",
+    "bgColor": "Fon rangi",
+    "removeImage": "Rasmni olib tashlash",
+    "fit": "Joylashtirish",
+    "position": "Joylashuv",
+    "zoom": "Kattalik",
+    "overlay": "Qoraytirish",
+    "titleStyle": "Sarlavha uslubi",
+    "titleHint": "Ariza formasidagi asosiy sarlavha. Matnning o'zini \"Matnlarni tahrirlash\" bo'limida o'zgartirasiz.",
+    "announcement": "E'lon matni",
+    "announcementHint": "Bosh sahifa va ariza formasi tepasida chiqadi. Bo'sh qoldirilsa, ko'rinmaydi.",
+    "color": "Rang",
+    "bold": "Qalin",
+    "italic": "Kursiv",
+    "preview": "Oldindan ko'rish",
+    "previewHint": "Talabalar ko'radigan bosh sahifaning kichik ko'rinishi.",
+    "reset": "Standart dizayn",
+    "confirmReset": "Barcha dizayn sozlamalarini standart holatga qaytarasizmi? Saqlashni bosmaguncha hech narsa o'zgarmaydi.",
+    "saved": "Dizayn saqlandi",
+    "size": {
+      "sm": "Kichik",
+      "md": "O'rta",
+      "lg": "Katta",
+      "xl": "Juda katta"
+    },
+    "align": {
+      "left": "Chapda",
+      "center": "O'rtada",
+      "right": "O'ngda"
+    },
+    "area": {
+      "public": "Talabalar sahifalari",
+      "admin": "Admin panel"
+    },
+    "fitOpt": {
+      "cover": "Butun ekranni qoplash",
+      "contain": "To'liq ko'rsatish",
+      "zoom": "O'zim tanlayman (%)"
+    },
+    "pos": {
+      "center": "Markaz",
+      "top": "Tepa",
+      "bottom": "Past",
+      "left": "Chap",
+      "right": "O'ng"
+    }
+  },
+  "storage": {
+    "title": "Fayllar hajmi (CV va rasmlar)",
+    "warning": "Joy tugashiga oz qoldi. Eski fayllarni tozalang yoki Supabase Pro rejasiga o'ting.",
+    "cleanup": "Fayllarni tozalash",
+    "cleanupHint": "Tanlangan nomzodlarning CV va sertifikat fayllari o'chiriladi. Nomzodlarning o'zi, baholari va izohlari qoladi.",
+    "olderThan": "Ro'yxatdan o'tganiga",
+    "months": "{{n}} oydan ko'p",
+    "check": "Hisoblash",
+    "delete": "Fayllarni o'chirish",
+    "preview": "{{c}} nomzod, {{f}} fayl, {{mb}} MB o'chiriladi.",
+    "confirm": "{{n}} ta fayl butunlay o'chiriladi. Davom etasizmi?",
+    "done": "{{n}} ta fayl o'chirildi"
+  },
+  "texts": {
+    "title": "Matnlarni tahrirlash",
+    "hint": "Saytdagi har bir yozuvni uch tilda o'zgartirishingiz mumkin. O'zgartirilganlar sariq ramkada turadi, \"Asliga qaytarish\" standart matnni tiklaydi. Ikki jingalak qavs ichidagi so'zlarni (masalan name, n) o'chirmang: ularning o'rniga ism yoki son qo'yiladi.",
+    "search": "Matn yoki kalit bo'yicha qidirish",
+    "onlyChanged": "Faqat o'zgartirilganlar",
+    "reset": "Asliga qaytarish",
+    "more": "Yana ko'rsatish"
+  }
 }
