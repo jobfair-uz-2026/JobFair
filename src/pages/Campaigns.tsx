@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { QRCodeCanvas } from 'qrcode.react';
-import { Copy, Download, Pencil, Plus, Trash2 } from 'lucide-react';
+import { Copy, Download, FileText, Pencil, Plus, Trash2 } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 import { useAuth } from '../lib/auth';
+import { useSettings } from '../lib/settings';
 import type { Campaign } from '../lib/types';
 import Modal from '../components/Modal';
 
@@ -59,7 +60,9 @@ const EMPTY = { code: '', name: '', university: '', event_date: '' };
 
 export default function Campaigns() {
   const { t } = useTranslation();
-  const { profile } = useAuth();
+  const { profile, can } = useAuth();
+  const { saved, reload } = useSettings();
+  const [cvBusy, setCvBusy] = useState(false);
   const [rows, setRows] = useState<Campaign[]>([]);
   const [counts, setCounts] = useState<Record<string, number>>({});
   const [editing, setEditing] = useState<Campaign | 'new' | null>(null);
@@ -103,6 +106,15 @@ export default function Campaigns() {
     setEditing(null); load();
   }
 
+  async function toggleCv() {
+    setCvBusy(true);
+    const { error } = await supabase.from('app_settings')
+      .update({ data: { ...saved, cvEnabled: !saved.cvEnabled }, updated_at: new Date().toISOString() }).eq('id', 1);
+    if (error) alert(t('common.error'));
+    await reload();
+    setCvBusy(false);
+  }
+
   async function toggle(c: Campaign) {
     await supabase.from('qr_campaigns').update({ is_active: !c.is_active }).eq('id', c.id);
     load();
@@ -120,6 +132,30 @@ export default function Campaigns() {
       <div className="flex items-center justify-between">
         <h1 className="text-2xl font-bold">{t('campaigns.title')}</h1>
         <button className="btn-primary" onClick={() => open('new')}><Plus size={16} /> {t('campaigns.add')}</button>
+      </div>
+      <div className="card flex flex-wrap items-center justify-between gap-3 p-4">
+        <div className="flex items-center gap-3">
+          <FileText size={20} className="text-slate-500" />
+          <div>
+            <div className="font-medium">{t('campaigns.cvTitle')}</div>
+            <div className="text-xs text-slate-500">{saved.cvEnabled ? t('campaigns.cvOnHint') : t('campaigns.cvOffHint')}</div>
+          </div>
+        </div>
+        {can('super_admin') ? (
+          <button type="button" role="switch" aria-checked={saved.cvEnabled} onClick={toggleCv} disabled={cvBusy}
+                  className="flex items-center gap-3 disabled:opacity-50">
+            <span className={`text-sm font-semibold ${saved.cvEnabled ? 'text-green-700' : 'text-slate-500'}`}>
+              {saved.cvEnabled ? t('campaigns.cvOn') : t('campaigns.cvOff')}
+            </span>
+            <span className={`relative h-7 w-12 rounded-full transition ${saved.cvEnabled ? 'bg-green-600' : 'bg-slate-300'}`}>
+              <span className={`absolute top-1 h-5 w-5 rounded-full bg-white shadow transition-all ${saved.cvEnabled ? 'left-6' : 'left-1'}`} />
+            </span>
+          </button>
+        ) : (
+          <span className={`rounded-full px-3 py-1 text-sm font-semibold ${saved.cvEnabled ? 'bg-green-100 text-green-800' : 'bg-slate-100 text-slate-600'}`}>
+            {saved.cvEnabled ? t('campaigns.cvOn') : t('campaigns.cvOff')}
+          </span>
+        )}
       </div>
       {editing && (
         <Modal title={editing === 'new' ? t('campaigns.add') : t('common.edit')} onClose={() => setEditing(null)}>

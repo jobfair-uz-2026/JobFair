@@ -78,7 +78,7 @@ export default function Design() {
 
   function resetAll() {
     if (!confirm(t('design.confirmReset'))) return;
-    setD(mergeDesign({}));
+    setD({ ...mergeDesign({}), cvEnabled: d.cvEnabled });
   }
 
   return (

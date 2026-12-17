@@ -296,7 +296,12 @@
     "closed": "Yakunlangan",
     "codeLocked": "Kod o'zgartirilmaydi: u chop etilgan QR ichida yozilgan",
     "codeTaken": "Bu kod band, boshqasini tanlang",
-    "confirmDelete": "\"{{name}}\" kampaniyasini o'chirasizmi? U orqali kelgan {{n}} nomzod saqlanib qoladi."
+    "confirmDelete": "\"{{name}}\" kampaniyasini o'chirasizmi? U orqali kelgan {{n}} nomzod saqlanib qoladi.",
+    "cvTitle": "Rezyume yuklash",
+    "cvOn": "Yoqilgan",
+    "cvOff": "O'chirilgan",
+    "cvOnHint": "Ariza formasida \"Rezyume\" maydoni bor, yuklash ixtiyoriy",
+    "cvOffHint": "Talabalar rezyumesiz ariza beradi: maydon formada ko'rinmaydi"
   },
   "users": {
     "title": "Foydalanuvchilar",

@@ -93,7 +93,7 @@ export default function Register({ embedded = false }: { embedded?: boolean }) {
     if (f.phone && !normalizePhone(f.phone)) e.phone = t('register.errors.phone');
     if (f.email && !isEmail(f.email)) e.email = t('register.errors.email');
     if (f.linkedin_url && !/^https?:\/\/\S+$/.test(f.linkedin_url)) e.linkedin_url = t('register.errors.url');
-    if (cv) {
+    if (cv && design.cvEnabled) {
       if (!CV_EXT.includes(ext(cv))) e.cv = t('register.errors.fileType');
       else if (cv.size > MAX) e.cv = t('register.errors.fileSize');
     }
@@ -112,7 +112,7 @@ export default function Register({ embedded = false }: { embedded?: boolean }) {
 
     setBusy(true);
     try {
-      const cv_path = cv ? await upload(cv) : null;
+      const cv_path = cv && design.cvEnabled ? await upload(cv) : null;
       const certificate_paths = await Promise.all(certs.map(upload));
       const { data, error } = await supabase.rpc('register_candidate', {
         p: {
@@ -204,10 +204,12 @@ export default function Register({ embedded = false }: { embedded?: boolean }) {
             </Section>
 
             <Section title={t('register.sections.documents')}>
-              <Field label={t('register.fields.cv')} error={errors.cv} className="sm:col-span-2">
-                <input key={`cv${fileKey}`} type="file" accept=".pdf,.doc,.docx" className="input"
-                       onChange={(e) => setCv(e.target.files?.[0] ?? null)} />
-              </Field>
+              {design.cvEnabled && (
+                <Field label={t('register.fields.cv')} error={errors.cv} className="sm:col-span-2">
+                  <input key={`cv${fileKey}`} type="file" accept=".pdf,.doc,.docx" className="input"
+                         onChange={(e) => setCv(e.target.files?.[0] ?? null)} />
+                </Field>
+              )}
               <Field label={`${t('register.fields.certificates')} (${t('common.optional')})`} error={errors.certs}>
                 <input key={`ce${fileKey}`} type="file" multiple accept=".pdf,.jpg,.jpeg,.png" className="input"
                        onChange={(e) => setCerts(Array.from(e.target.files ?? []))} />

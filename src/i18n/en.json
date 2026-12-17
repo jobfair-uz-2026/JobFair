@@ -296,7 +296,12 @@
     "closed": "Closed",
     "codeLocked": "The code cannot change: it is inside the printed QR",
     "codeTaken": "This code is taken, choose another",
-    "confirmDelete": "Delete the \"{{name}}\" campaign? The {{n}} candidates who came through it will be kept."
+    "confirmDelete": "Delete the \"{{name}}\" campaign? The {{n}} candidates who came through it will be kept.",
+    "cvTitle": "CV upload",
+    "cvOn": "On",
+    "cvOff": "Off",
+    "cvOnHint": "The application form shows the CV field; uploading is optional",
+    "cvOffHint": "Students apply without a CV: the field is hidden from the form"
   },
   "users": {
     "title": "Users",

@@ -14,6 +14,8 @@ export interface Design {
   admin: Bg;
   title: TextStyle;
   announcement: TextStyle & { uz: string; ru: string; en: string };
+  /** Ariza formasida rezyume yuklash maydoni ko'rinadimi */
+  cvEnabled: boolean;
 }
 
 export const DEFAULT_DESIGN: Design = {
@@ -25,6 +27,7 @@ export const DEFAULT_DESIGN: Design = {
   admin: { color: '#f8fafc', image: null, size: 'cover', zoom: 100, position: 'center', overlay: 0 },
   title: { size: 'lg', bold: true, italic: false, color: '#0f172a', align: 'center' },
   announcement: { uz: '', ru: '', en: '', size: 'md', bold: false, italic: false, color: '#1e293b', align: 'center' },
+  cvEnabled: true,
 };
 
 export function mergeDesign(d: Partial<Design> | null | undefined): Design {
@@ -35,6 +38,7 @@ export function mergeDesign(d: Partial<Design> | null | undefined): Design {
     admin: { ...DEFAULT_DESIGN.admin, ...(x.admin ?? {}) },
     title: { ...DEFAULT_DESIGN.title, ...(x.title ?? {}) },
     announcement: { ...DEFAULT_DESIGN.announcement, ...(x.announcement ?? {}) },
+    cvEnabled: x.cvEnabled !== false,
   };
 }
 
